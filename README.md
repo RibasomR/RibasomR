@@ -30,6 +30,10 @@ A SQLAlchemy exercise using Finance Bot's real reporting query and synthetic tra
 
 Credit reservations, PostgreSQL advisory locks and recovery after a lost response, including the crash window before the local commit and when a provider idempotency key is needed.
 
+## Open-source contributions
+
+In the UCP booking discussion, I proposed compatibility test scenarios for [arrival windows](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1022#discussioncomment-20033253) (an 08:00-10:00 arrival window for a 90-minute visit) and [address validation before a booking hold](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1022#discussioncomment-20086531) (a provisional ZIP lookup versus an exact address).
+
 ## Stack
 
 - Python, Django, FastAPI, asyncio, Pydantic, HTTPX
