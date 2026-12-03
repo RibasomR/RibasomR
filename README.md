@@ -2,25 +2,33 @@
 
 Senior Python Backend Engineer
 
-I build APIs and background workers with Python, Django, FastAPI and PostgreSQL. My work includes commerce integrations, refunds and usage accounting. I work on the failure paths too, including concurrent jobs, replayed webhooks and recovery after a timeout.
+I build APIs and background workers with Python, Django, FastAPI and PostgreSQL. My work covers commerce integrations, usage accounting and recovery from failed or repeated operations.
+
+## Selected work
+
+- Moved revision details to a separate endpoint, reducing one production project's uncompressed API response from 14.3 MB to 359 kB while keeping all 87 history entries accessible.
+- Rolled out background-job usage accounting and issued starting credits to 415 existing accounts. Retries reuse reserved credits, and failed jobs return them.
+- Built a Django support tool to reconcile payments when a webhook is missing. It checks the buyer, amount and currency against the provider's invoice before recording payment.
+
+## Runnable examples
+
+### PostgreSQL job reservations and retries
+
+A FastAPI example with concurrent pytest tests against real PostgreSQL. It covers account-scoped request keys, advisory locks, saved-result replays and the provider-side failure window. Docker quick start and captured output are included.
+
+[README and run instructions](https://github.com/RibasomR/python-job-retries) · [Worker and transactions](https://github.com/RibasomR/python-job-retries/blob/main/src/job_retries/store.py) · [Tests](https://github.com/RibasomR/python-job-retries/blob/main/tests/test_jobs.py) · [CI](https://github.com/RibasomR/python-job-retries/actions/workflows/test.yml)
+
+### Multi-currency reporting
+
+A SQLAlchemy exercise using Finance Bot's real reporting query and synthetic transactions. It checks per-user isolation, separate currency totals and inclusive date filters. Run it independently with an in-memory SQLite database. Includes regression tests and captured output.
+
+[Task and run instructions](https://github.com/RibasomR/finance-bot/tree/main/examples/reporting-exercise) · [Reporting query](https://github.com/RibasomR/finance-bot/blob/main/bot/services/database.py#L614-L669) · [Tests](https://github.com/RibasomR/finance-bot/blob/main/tests/test_user_statistics.py) · [CI](https://github.com/RibasomR/finance-bot/actions/workflows/test-database.yml)
 
 ## Engineering notes
 
 [Retrying a Python job without charging twice](articles/retrying-a-python-job-without-charging-twice.md)
 
-How a worker reserves credits once, prevents overlapping execution with PostgreSQL advisory locks and returns a saved result on replay. The article also covers the crash window before the local commit and when a provider idempotency key is needed.
-
-## Code
-
-[PostgreSQL job reservations and retries](https://github.com/RibasomR/python-job-retries)
-
-A runnable FastAPI example with concurrent pytest tests on real PostgreSQL. It covers account-scoped request keys, advisory locks, saved-result replays and the provider-side failure window. Includes a Docker quick start and a captured execution result.
-
-[Worker and transactions](https://github.com/RibasomR/python-job-retries/blob/main/src/job_retries/store.py) · [Integration tests](https://github.com/RibasomR/python-job-retries/blob/main/tests/test_jobs.py) · [CI](https://github.com/RibasomR/python-job-retries/actions/workflows/test.yml)
-
-[Multi-currency transaction totals](https://github.com/RibasomR/finance-bot/blob/main/bot/services/database.py#L614-L669)
-
-A small async SQLAlchemy example from Finance Bot. It filters transactions by user and date, then calculates totals in SQL grouped by transaction type and currency. Income and expenses in different currencies stay separate.
+Credit reservations, PostgreSQL advisory locks and recovery after a lost response, including the crash window before the local commit and when a provider idempotency key is needed.
 
 ## Stack
 
