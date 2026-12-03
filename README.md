@@ -6,9 +6,9 @@ I build APIs and background workers with Python, Django, FastAPI and PostgreSQL.
 
 ## Selected work
 
-- Moved revision details to a separate endpoint, reducing one production project's uncompressed API response from 14.3 MB to 359 kB while keeping all 87 history entries accessible.
-- Rolled out background-job usage accounting and issued starting credits to 415 existing accounts. Retries reuse reserved credits, and failed jobs return them.
-- Built a Django support tool to reconcile payments when a webhook is missing. It checks the buyer, amount and currency against the provider's invoice before recording payment.
+- **LeadHunter.** Moved revision details to a separate endpoint, reducing one production project's uncompressed API response from 14.3 MB to 359 kB while keeping all 87 history entries accessible.
+- **EchoNote.** Rolled out credit balances to 415 existing accounts. A retried job keeps its original reservation. A terminal failure releases the credit.
+- **Client payment integration.** Built a Django support tool to reconcile payments when a webhook is missing. It checks the buyer, amount and currency against the provider's invoice before recording payment.
 
 ## Runnable examples
 
