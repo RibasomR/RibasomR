@@ -40,6 +40,11 @@ In the UCP booking discussion, I proposed compatibility test scenarios for [arri
 - PostgreSQL, SQLAlchemy, psycopg, Alembic, Redis, arq
 - pytest, pytest-asyncio, GitHub Actions, Docker, Linux
 
+## Professional development
+
+- [AWS Knowledge: Serverless training badge](https://www.credly.com/badges/6cff9241-f060-4861-9aea-1ac4b6c9a3d7/public_url)
+- [CS50’s Introduction to Databases with SQL](https://cs50.harvard.edu/certificates/f23c31cb-7f09-4313-9943-038db7acfdc0)
+
 ## Contact
 
 [velikanov.dev.work@gmail.com](mailto:velikanov.dev.work@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vladislav-velikanov/)
