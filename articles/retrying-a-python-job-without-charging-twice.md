@@ -4,6 +4,8 @@ A worker saves a generated document, then loses the connection before its caller
 
 A Python service that generates notes uses PostgreSQL to answer two questions on each attempt. Has this job already reserved the user's credits? Is another worker still processing it?
 
+A [runnable FastAPI/PostgreSQL example](https://github.com/RibasomR/python-job-retries) reproduces the reservation, replay and failure cases discussed below. It includes a Docker quick start and concurrent integration tests.
+
 ## Reserve credits when the job is created
 
 Creating a billable job and reserving its credits share one database transaction. A unique constraint ties the reservation to the resource type and ID. The service checks for an existing reservation, locks the user's row, then checks again. Another request may have created the reservation while this one waited for the lock.
