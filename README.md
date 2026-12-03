@@ -24,6 +24,10 @@ A SQLAlchemy exercise using Finance Bot's real reporting query and synthetic tra
 
 [Task and run instructions](https://github.com/RibasomR/finance-bot/tree/main/examples/reporting-exercise) · [Reporting query](https://github.com/RibasomR/finance-bot/blob/main/bot/services/database.py#L614-L669) · [Tests](https://github.com/RibasomR/finance-bot/blob/main/tests/test_user_statistics.py) · [CI](https://github.com/RibasomR/finance-bot/actions/workflows/test-database.yml)
 
+### Prefect retries after a lost response
+
+[A runnable workflow](https://github.com/RibasomR/python-job-retries/tree/main/examples/prefect-retries) forces a timeout after a simulated provider commits. A retry and a second flow run recover the same receipt using one durable operation key.
+
 ## Engineering notes
 
 [Retrying a Python job without charging twice](articles/retrying-a-python-job-without-charging-twice.md)
